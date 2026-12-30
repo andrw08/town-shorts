@@ -73,24 +73,14 @@ def audio():
     st=np.cumsum([0]+SCD);N=int(st[-1]*SR);m=np.zeros(N);v=np.zeros(N);rng=np.random.default_rng(3)
     def add(a,t,x,g):i=max(0,int(t*SR));x=x[:max(0,N-i)];a[i:i+len(x)]+=x*g
     def tone(f,d,dec=6,f2=None):t=np.arange(int(d*SR))/SR;ph=2*np.pi*np.cumsum(np.linspace(f,f2 or f,len(t)))/SR;return(np.sin(ph)+.25*np.sin(2*ph))*np.exp(-dec*t)*np.minimum(1,t*200)*np.minimum(1,(t[-1]-t)*200)
-    n2=lambda n:440*2**((n-69)/12);MU=dict(j=([(60,64,67),(57,60,64),(65,69,72),(67,71,74)],120,.1),k=([(57,60,64),(53,57,60)],96,.085),m=([(50,53,57),(49,52,56)],132,.12),s=([(57,60,63),(56,59,62)],104,.09))
-    i=0
-    while i<len(ST):
-        e=i
-        while e<len(ST) and SM.MOOD[e]==SM.MOOD[i]:e+=1
-        Ck,bpm,g=MU[SM.MOOD[i]];k=0;t=st[i];q=30/bpm
-        while t<st[e]-.05:
-            c=Ck[(k//8)%len(Ck)];add(m,t,tone(n2(c[k%3]+12*((k//3)%2)),.35,8),g)
-            if k%4==0:add(m,t,tone(n2(c[0]-24),.5,4),g*1.8);add(m,t,tone(120,.16,18,45),g*2)
-            if k%4==2 and SM.MOOD[i]!='k':add(m,t,rng.normal(size=3500)*np.exp(-np.arange(3500)/600),g*.35)
-            k+=1;t+=q
-        i=e
+    n2=lambda n:440*2**((n-69)/12)
     nz=lambda d,dec:rng.normal(size=int(d*SR))*np.exp(-dec*np.arange(int(d*SR))/SR)
     FX=dict(pop=lambda t:add(m,t,tone(600,.1,20,1100),.5),jump=lambda t:add(m,t,tone(280,.25,7,750),.45),boom=lambda t:(add(m,t,tone(75,1.2,2,32),1.),add(m,t,nz(.6,7),.12)),win=lambda t:[add(m,t+a*.08,tone(n2(n),.9,4),.35) for a,n in enumerate((72,76,79,84))],bell=lambda t:[add(m,t+a*.38,tone(880,.8,4)+.5*tone(2217,.8,6),.4) for a in range(3)],splash=lambda t:add(m,t,nz(.8,5),.25),crack=lambda t:[add(m,t+a,nz(.06,60),.4) for a in(0,.09,.15)],fall=lambda t:add(m,t,tone(900,.6,2,140),.35),rumble=lambda t:add(m,t,tone(48,1.8,.8,40),.7),sad=lambda t:add(m,t,tone(320,.6,3,120),.4))
     for i,j,off,f in SM.SFX:FX[f](st[i]+STA[i][j]+off)
     for i,r in enumerate(DUR):
         for j in range(len(r)):add(v,st[i]+STA[i][j],rd(f'{OUT}/v{i:02}_{j}.wav'),1.)
-    env=np.convolve(np.abs(v)[::100],np.ones(90)/90,'same');env=np.repeat(env,100)[:N];env=np.pad(env,(0,N-len(env)));a=v+m*.42*(1-.55*np.minimum(1,env*8));a=np.tanh(a);a*=.9/np.abs(a).max()
+    import music;mu,db=music.mix(v,music.make(getattr(SM,'THEME','playful'),SM.MOOD,list(st[:-1]),st[-1]));print('music is %.1f dB under the voice'%db)
+    a=v+mu+m*.36;a=np.tanh(a);a*=.9/np.abs(a).max()
     w=wave.open(OUT+'/a.wav','wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((a*32767).astype('<i2').tobytes());w.close()
 if mode=='test':
     from playwright.sync_api import sync_playwright
