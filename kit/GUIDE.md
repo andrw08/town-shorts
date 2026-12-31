@@ -10,7 +10,7 @@ Vertical 1080x1920, 25 to 45 seconds, 3D blocky characters, voice and word-by-wo
 3. Write `kit/stories/<slug>.py`: `TITLE`, `DESC`, `ST` (one list of sentences per scene, `|` splits captions, put a comma where the voice should pause), `MOOD` (one letter per scene: j happy, k sad, m danger, s sneaky), `THEME` (background music that fits the story: playful candy adventure spooky beach winter space cozy robot jungle magic silly), `SFX` (scene, sentence, seconds after the sentence starts, sound: pop jump boom win bell splash crack fall rumble sad).
 4. Write `kit/stories/<slug>.js`: `F=[(t,D,S)=>{...}, ...]`, one function per scene. t = seconds, D = scene length, S = start time of each sentence. Each ends with `flush(DAY or NIGHT, cameraPosition, lookAt, fov)`. Copy the style of `stories/sleepwalk-town.js` and `.py`: that is the look and pace the user wants. Everything available is in `kit/lib.js` (town, person, dragon, monster, pup, car, house, cake, candy, lava, bell, mailbox, tree, glyph, conf, orb, light, halo) and `B(...)` draws a rounded box for new props.
 5. `python3 kit/build.py <slug> voice` then `test`. Look at `kit/out_<slug>/test.png`. Fix anything cut off, hidden behind the captions (top 18 to 30 percent) or confusing. Check the printed pronunciations; fix odd ones with `SAY={'word':'phonemes'}` in the story file.
-6. `python3 kit/build.py <slug> render 0,1,2,...` (two processes with half the scenes each is fastest; about 30 minutes for 30 seconds of video, so run both in the background and check with foreground waits of 9 minutes or less), then `final`. The video is `kit/out_<slug>/<slug>.mp4`.
+6. `python3 kit/build.py <slug> render 0,1,2,...` (two processes with half the scenes each is fastest; about 45 minutes for 30 seconds of video, so run both in the background and check with foreground waits of 9 minutes or less), then `final`. The video is `kit/out_<slug>/<slug>.mp4`.
 7. `kit/publish_file.sh <slug>` puts the video online and prints its link for the YouTube upload. Then add a row to `LOG.md`, and commit and push only the story files and `LOG.md` to main (never the mp4).
 
 ## Style: few words, big action (the user asked for this look every time)
@@ -32,6 +32,14 @@ Vertical 1080x1920, 25 to 45 seconds, 3D blocky characters, voice and word-by-wo
 - Surfaces for `B(...)`, as the number after the color: -1 grass, -2 wood, -3 roof, -4 plaster, -5 road, -6 cloth, -7 shiny, -8 fluffy, -9 stone.
 - Extra timing in the `.py`: `PRE={scene:quiet seconds before the first word}`, `HOLD={scene:extra seconds after}`, `TAIL`, `MUSIC=[(scene,seconds,volume)]`. Extra sounds: squeak stomp whoosh snore hit rise boom.
 - Besides `test`, draw a few action moments between the words too, since most of the action happens there.
+
+## Realistic look (the user asked for this, always keep it)
+- Surfaces are automatic for people, houses, trees, grass and the giant. For new props use the numbers above plus: -10 hair, -11 skin, -12 fur, -14 lit window.
+- Copy `MOON` for nights. `wet:1` in a sky gives a wet road with real reflections (0 is dry, .4 is damp) and `hz` is the haze in the air (.3 to .6). For one shot set `FX.wet` or `FX.hz`; use `FX.hz=.1` when a bright `light(...)` sits close to the camera, or it fogs the picture.
+- Light like a film: one cool or warm main light, warm lamps, dark corners. Keep faces lit with a soft `light(...)` in front. Don't light everything evenly.
+- Feet must not slide. When someone walks at speed v, use `walk:t*r` with r=2.6+v*.9 and `stride:Math.asin(Math.min(.9,v*PI/r/3))` (see `slp` in sleepwalk-town).
+- Camera moves blur by themselves (`FX.mb=0` turns it off).
+- It draws slowly (about 2.4 seconds per frame for one process), so 30 seconds at 60 fps takes about 45 minutes with two processes.
 
 ## Story rules
 - A town with one strange rule, a kid called Zero (blue shirt) who breaks it or doesn't fit it, a problem, and a twist that fits the theme.
