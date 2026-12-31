@@ -2,7 +2,7 @@ import sys,math,random,subprocess,os,glob
 import numpy as np
 from PIL import Image,ImageDraw,ImageFont
 from multiprocessing import Pool
-W,H,FPS=1080,1920,30
+W,H,FPS=1080,1920,int(os.environ.get('FPS','60'))
 cands=[f for p in ['Poppins-Bold.ttf','Poppins-Black.ttf','Lato-Black.ttf','Montserrat*Bold*.ttf','DejaVuSans-Bold.ttf','LiberationSans-Bold.ttf'] for f in glob.glob('/usr/share/fonts/**/'+p,recursive=True)]
 FP=cands[0]; _f={}
 def F(s):

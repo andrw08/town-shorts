@@ -1,0 +1,13 @@
+TITLE="In This Town, Everyone Sleepwalks. I Woke Them All Up."
+DESC="Would you have squeaked the duck? #shorts #roblox #story"
+KIND="funny"
+THEME="silly"
+ST=[["In this town,| everyone| sleepwalks!"],["And you can never,| ever| wake them up."],["The mailman| mails| pancakes."],["My neighbor| walks| his fridge."],["But last night,| something huge| was| sleepwalking| too."],["A giant!"],["And he was| about to step| on my house!"],["Everyone| was asleep.","Except| me."],["So I took out| my rubber duck."],["Squeak!"],["The giant| woke up,","said| sorry,","and tiptoed| home."],["But so did| everybody else!"],["At three| in the morning."],["And that's why..."]]
+MOOD="jjjjsmmssjjssj"
+SPEED={4:.97,7:.95,8:.95,12:.92}
+SAY={'sleepwalks!':'slˈipwˌɔks','sleepwalks':'slˈipwˌɔks','sleepwalking':'slˈipwˌɔkɪŋ','tiptoed':'tˈɪptˌOd'}
+PRE={5:.35,9:.12}
+HOLD={2:.25,3:.35,4:.3,5:.7,6:.55,7:.35,8:.35,9:2.3,10:.35,11:.75,12:1.0}
+TAIL=.05
+MUSIC=[(8,.2,.35),(9,0,0),(9,1.25,1.5),(10,0,1.1),(11,.6,.3),(12,0,.55),(13,0,1.1)]
+SFX=[(0,0,.3,'snore'),(1,0,.5,'snore'),(2,0,.55,'pop'),(2,0,.95,'pop'),(3,0,.35,'pop'),(3,0,.8,'pop'),(3,0,1.25,'pop'),(4,0,.6,'stomp'),(4,0,1.5,'stomp'),(4,0,2.3,'stomp'),(5,0,-.3,'whoosh'),(5,0,0,'hit'),(6,0,.3,'rumble'),(6,0,1.3,'whoosh'),(7,0,.2,'snore'),(7,1,0,'boom'),(8,0,.3,'whoosh'),(8,0,.5,'rise'),(9,0,0,'squeak'),(9,0,.42,'hit'),(9,0,.42,'boom'),(9,0,1.5,'whoosh'),(10,0,.1,'pop'),(10,2,.1,'jump'),(10,2,.45,'jump'),(11,0,.1,'pop'),(11,0,.4,'pop'),(11,0,.7,'pop'),(12,0,.1,'sad'),(12,0,1.3,'squeak')]

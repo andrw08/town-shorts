@@ -1,3 +1,6 @@
+# First: is a video already waiting?
+If `READY.md` (repo root) lists a video for today's date and this run's slot, don't make a new one. Check its link downloads and plays, wait for the posting time, post that one, log it, and empty the list in `READY.md`.
+
 # How to make a new "In this town..." Short
 
 Vertical 1080x1920, 25 to 45 seconds, 3D blocky characters, voice and word-by-word captions.
@@ -5,13 +8,33 @@ Vertical 1080x1920, 25 to 45 seconds, 3D blocky characters, voice and word-by-wo
 1. Read `../LOG.md`. Never repeat a town rule or title that is listed there.
 2. `bash kit/get_voice.sh` (downloads the voice once per workspace; both files must say OK).
 3. Write `kit/stories/<slug>.py`: `TITLE`, `DESC`, `ST` (one list of sentences per scene, `|` splits captions, put a comma where the voice should pause), `MOOD` (one letter per scene: j happy, k sad, m danger, s sneaky), `THEME` (background music that fits the story: playful candy adventure spooky beach winter space cozy robot jungle magic silly), `SFX` (scene, sentence, seconds after the sentence starts, sound: pop jump boom win bell splash crack fall rumble sad).
-4. Write `kit/stories/<slug>.js`: `F=[(t,D,S)=>{...}, ...]`, one function per scene. t = seconds, D = scene length, S = start time of each sentence. Each ends with `flush(DAY or NIGHT, cameraPosition, lookAt, fov)`. Copy the style of the two existing stories. Everything available is in `kit/lib.js` (town, person, dragon, monster, pup, car, house, cake, candy, lava, bell, mailbox, tree, glyph, conf, orb, light, halo) and `B(...)` draws a rounded box for new props.
+4. Write `kit/stories/<slug>.js`: `F=[(t,D,S)=>{...}, ...]`, one function per scene. t = seconds, D = scene length, S = start time of each sentence. Each ends with `flush(DAY or NIGHT, cameraPosition, lookAt, fov)`. Copy the style of `stories/sleepwalk-town.js` and `.py`: that is the look and pace the user wants. Everything available is in `kit/lib.js` (town, person, dragon, monster, pup, car, house, cake, candy, lava, bell, mailbox, tree, glyph, conf, orb, light, halo) and `B(...)` draws a rounded box for new props.
 5. `python3 kit/build.py <slug> voice` then `test`. Look at `kit/out_<slug>/test.png`. Fix anything cut off, hidden behind the captions (top 18 to 30 percent) or confusing. Check the printed pronunciations; fix odd ones with `SAY={'word':'phonemes'}` in the story file.
-6. `python3 kit/build.py <slug> render 0,1,2,...` (two processes with half the scenes each is fastest, about 10 minutes), then `final`. The video is `kit/out_<slug>/<slug>.mp4`.
+6. `python3 kit/build.py <slug> render 0,1,2,...` (two processes with half the scenes each is fastest; about 30 minutes for 30 seconds of video, so run both in the background and check with foreground waits of 9 minutes or less), then `final`. The video is `kit/out_<slug>/<slug>.mp4`.
 7. `kit/publish_file.sh <slug>` puts the video online and prints its link for the YouTube upload. Then add a row to `LOG.md`, and commit and push only the story files and `LOG.md` to main (never the mp4).
 
+## Style: few words, big action (the user asked for this look every time)
+- 60 to 85 spoken words. The pictures tell the story. 25 to 35 seconds.
+- Two or three camera cuts per scene, each from a new angle: low, high, straight up, over the shoulder. Use `shots(...)`, not `flush(...)`.
+- Zero does one TINY thing (squeaks a duck, taps a button, blinks) and the effect is ENORMOUS. That moment gets slow motion, an orbiting camera, a shockwave and about 3 seconds with no talking (`HOLD`).
+- One monster or big thing is enough. Everything moves: hats, leaves, hair, water, clouds.
+- Every sound lands on the exact frame of the hit. Cut the music just before the big moment (`MUSIC`) and bring it back after.
+- Zero always has his rubber duck on his shoulder (in scary stories set `window.NODUCK=1` at the top of the js).
+- The last line stops half way ("And that's why...") so it runs straight into the first line when the Short loops. Then the ending question goes in the description only.
+- Same Zero every time. Everyone else gets their own colors.
+
+## Effects in `lib.js`
+- `shots(t,D,[[start,ENV,eyeFrom,eyeTo,lookFrom,lookTo,fov,roll,{orbit:1.5}],...])` cuts with a punch. `orbit` swings around the look point (radians), `{soft:1}` turns the punch off. Look for a camera inside a prop or person.
+- `slow(t,start,length,speed)` slow motion. `shock(x,y,z,u,color,R)` blast, u from 0 to 1. `debris(x,y,z,seconds,n,colors)`, `rush(t)` speed lines, `bolt(a,b,t)` lightning, `aura(x,y,z,t,color)`, `smoke`, `leaves`, `snow`, `motes`, `zzz`, `nightcap`, `duck`, `light(x,y,z,radius,color,power)`, `halo`.
+- Every frame you may set `FX.shake`, `FX.rad` (zoom blur), `FX.flash`, `FX.ca`, `FX.dof`, `FX.sat`.
+- Skies: DAY, NIGHT, GOLD (sunset), STORM, DAWN, or copy MOON from sleepwalk-town.
+- `person` options: walk, arm, elbow, out, mouth, brow, look, hy, hp, roll, sq (squash), sleep, night (cap color), glow (eyes), aura, wave, noduck, quiet (mouth ignores the voice).
+- Surfaces for `B(...)`, as the number after the color: -1 grass, -2 wood, -3 roof, -4 plaster, -5 road, -6 cloth, -7 shiny, -8 fluffy, -9 stone.
+- Extra timing in the `.py`: `PRE={scene:quiet seconds before the first word}`, `HOLD={scene:extra seconds after}`, `TAIL`, `MUSIC=[(scene,seconds,volume)]`. Extra sounds: squeak stomp whoosh snore hit rise boom.
+- Besides `test`, draw a few action moments between the words too, since most of the action happens there.
+
 ## Story rules
-- A town with one strange rule, a kid called Zero (blue shirt) who breaks it or doesn't fit it, a problem, a kind or funny twist, and a question at the end.
+- A town with one strange rule, a kid called Zero (blue shirt) who breaks it or doesn't fit it, a problem, and a twist that fits the theme.
 - Suitable for all ages: no violence, weapons, blood, romance, swearing, real people, brands, politics, religion, or dangerous stunts a child could copy.
 - Original characters only. Never use known characters, logos or music.
 - Title: "In This Town, <rule>. <twist from Zero>." Under 100 characters.
@@ -21,3 +44,17 @@ Vertical 1080x1920, 25 to 45 seconds, 3D blocky characters, voice and word-by-wo
 - Every video needs a `THEME` that fits its story, and try not to use the same one twice in a row. MOOD makes the same tune happy, sad, tense or sneaky scene by scene.
 - The music is made from scratch in `kit/music.py`. Never use songs from anywhere else.
 - `final` prints how far the music sits under the voice. It must be 15 to 20 dB, so the voice is always easy to hear. Don't turn the music up.
+
+## Hook (first seconds)
+- Get straight to the point. The first sentence is the town's strange rule, said in under 3 seconds, with no greeting, intro or slow scene-setting.
+- The very first picture must already show that strange thing happening. By about second 5 the viewer knows the rule and what could go wrong.
+
+## Themes: one per video
+- Every story has exactly one `KIND`: funny, scary, friends, love or family. The whole video stays in that theme, from the first line to the last. Never mix them (no jokes in a scary one, no scares in a funny one).
+- Any order is fine, but two videos on the same day must have different themes, and try not to repeat the last video's theme. Over a week, use all five.
+- funny: silly rule, silly twist. scary: spooky from start to finish with an eerie ending, but safe for all ages (shadows, glowing eyes, strange sounds; no blood, injury, death or weapons, nobody gets hurt). friends: loyalty, making a friend, saying sorry. love: caring and kindness, such as grandparents who still dance, a pet who waits at the door, or a neighbor who helps; never crushes, dating or kissing between kids. family: brothers and sisters, parents, grandparents.
+- Match the music THEME and MOOD letters to the KIND. Slow the voice a little for scary, love and sad moments with `SPEED={scene: 0.9}`.
+- Write the KIND in the Theme column of `LOG.md`.
+
+## Ideas to use
+- `stories/under-bed-town` is a finished scary script that was never posted. Give it the new style (camera cuts, smoke and aura on the shadow, slow motion on the reveal, no duck) before using it, and log it when posted.

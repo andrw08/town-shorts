@@ -38,12 +38,12 @@ def voice():
         ND.append(R)
     json.dump(ND,open(OUT+'/nd.json','w'))
 if mode=='voice': voice()
-ND=json.load(open(OUT+'/nd.json'));DUR=[[q['d'] for q in s] for s in ND];SCD=[];STA=[]
-for q in DUR:
-    t=.05;s=[]
+ND=json.load(open(OUT+'/nd.json'));DUR=[[q['d'] for q in s] for s in ND];SCD=[];STA=[];HOLD=getattr(SM,'HOLD',{});PRE=getattr(SM,'PRE',{})
+for i,q in enumerate(DUR):
+    t=.05+PRE.get(i,0);s=[]
     for d in q:s.append(t);t+=d+.08
-    STA.append(s);SCD.append(math.ceil((t-.08+.12)*FPS)/FPS)
-SCD[-1]+=.5
+    STA.append(s);SCD.append(math.ceil((t-.08+.10+HOLD.get(i,0))*FPS)/FPS)
+SCD[-1]+=getattr(SM,'TAIL',.5)
 rd=lambda f:(lambda w:np.frombuffer(w.readframes(w.getnframes()),'<i2')/32768)(wave.open(f))
 ENV=[]
 for i in range(len(ST)):
@@ -75,11 +75,14 @@ def audio():
     def tone(f,d,dec=6,f2=None):t=np.arange(int(d*SR))/SR;ph=2*np.pi*np.cumsum(np.linspace(f,f2 or f,len(t)))/SR;return(np.sin(ph)+.25*np.sin(2*ph))*np.exp(-dec*t)*np.minimum(1,t*200)*np.minimum(1,(t[-1]-t)*200)
     n2=lambda n:440*2**((n-69)/12)
     nz=lambda d,dec:rng.normal(size=int(d*SR))*np.exp(-dec*np.arange(int(d*SR))/SR)
-    FX=dict(pop=lambda t:add(m,t,tone(600,.1,20,1100),.5),jump=lambda t:add(m,t,tone(280,.25,7,750),.45),boom=lambda t:(add(m,t,tone(75,1.2,2,32),1.),add(m,t,nz(.6,7),.12)),win=lambda t:[add(m,t+a*.08,tone(n2(n),.9,4),.35) for a,n in enumerate((72,76,79,84))],bell=lambda t:[add(m,t+a*.38,tone(880,.8,4)+.5*tone(2217,.8,6),.4) for a in range(3)],splash=lambda t:add(m,t,nz(.8,5),.25),crack=lambda t:[add(m,t+a,nz(.06,60),.4) for a in(0,.09,.15)],fall=lambda t:add(m,t,tone(900,.6,2,140),.35),rumble=lambda t:add(m,t,tone(48,1.8,.8,40),.7),sad=lambda t:add(m,t,tone(320,.6,3,120),.4))
+    FX=dict(pop=lambda t:add(m,t,tone(600,.1,20,1100),.5),jump=lambda t:add(m,t,tone(280,.25,7,750),.45),boom=lambda t:(add(m,t,tone(75,1.2,2,32),1.),add(m,t,nz(.6,7),.12)),win=lambda t:[add(m,t+a*.08,tone(n2(n),.9,4),.35) for a,n in enumerate((72,76,79,84))],bell=lambda t:[add(m,t+a*.38,tone(880,.8,4)+.5*tone(2217,.8,6),.4) for a in range(3)],splash=lambda t:add(m,t,nz(.8,5),.25),squeak=lambda t:[add(m,t+a,tone(f,.13,5,g),.9) for a,f,g in((0,1150,2350),(.13,2300,1250))],stomp=lambda t:(add(m,t,tone(62,.9,3,30),1.3),add(m,t,nz(.35,12),.18)),whoosh=lambda t:add(m,t,(lambda n:n*np.hanning(len(n)))(rng.normal(size=int(.5*SR))),.16),snore=lambda t:add(m,t,(lambda x:x*np.hanning(len(x)))(np.sign(tone(58,1.0,.1,46))*.3+nz(1.0,.1)*.12),.35),hit=lambda t:(add(m,t,tone(48,2.2,1.3,26),1.8),add(m,t,nz(1.1,4),.3)),rise=lambda t:add(m,t,(lambda x:x*np.linspace(0,1,len(x))**2)(tone(180,1.2,.1,900)),.3),crack=lambda t:[add(m,t+a,nz(.06,60),.4) for a in(0,.09,.15)],fall=lambda t:add(m,t,tone(900,.6,2,140),.35),rumble=lambda t:add(m,t,tone(48,1.8,.8,40),.7),sad=lambda t:add(m,t,tone(320,.6,3,120),.4))
     for i,j,off,f in SM.SFX:FX[f](st[i]+STA[i][j]+off)
     for i,r in enumerate(DUR):
         for j in range(len(r)):add(v,st[i]+STA[i][j],rd(f'{OUT}/v{i:02}_{j}.wav'),1.)
-    import music;mu,db=music.mix(v,music.make(getattr(SM,'THEME','playful'),SM.MOOD,list(st[:-1]),st[-1]));print('music is %.1f dB under the voice'%db)
+    import music;mu,db=music.mix(v,music.make(getattr(SM,'THEME','playful'),SM.MOOD,list(st[:-1]),st[-1]))
+    G=np.ones(N)
+    for i,off,gn in getattr(SM,'MUSIC',[]): G[int((st[i]+off)*SR):]=gn
+    G=np.convolve(np.pad(G,2000,'edge'),np.ones(4001)/4001,'valid')[:N];mu=mu*G;print('music is %.1f dB under the voice'%db)
     a=v+mu+m*.36;a=np.tanh(a);a*=.9/np.abs(a).max()
     w=wave.open(OUT+'/a.wav','wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((a*32767).astype('<i2').tobytes());w.close()
 if mode=='test':
