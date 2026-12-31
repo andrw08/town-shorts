@@ -1,5 +1,5 @@
 # First: is a video already waiting?
-If `READY.md` (repo root) lists a video for today's date and this run's slot, don't make a new one. Check its link downloads and plays, wait for the posting time, post that one, log it, and empty the list in `READY.md`.
+If `READY.md` (repo root) lists a video for today's date and this run's slot, don't make a new one. Check the file (READY.md says how: get it with git, because the shell can't open the link), wait for the posting time, post that one, log it, and empty the list in `READY.md`.
 
 # How to make a new "In this town..." Short
 
