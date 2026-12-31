@@ -1,0 +1,12 @@
+TITLE="In This Town, You Glow When You Make a Friend. I Had Zero."
+DESC="Who was your very first friend? #shorts #roblox #story"
+KIND="friends"
+THEME="magic"
+ST=[["In this town,| you glow| when you make| a friend!"],["One friend,| one light.","Ten friends?| Wow!"],["But me?","I had| zero."],["So I carried| a flashlight."],["One night,| I climbed| the dark hill,| all alone."],["And I| whispered,","hi."],["And the hill| said..."],["Hi!"],["He'd waited| a hundred years| for a friend."],["So I held out| one finger."],["Boop!"],["We lit up| the whole| town!"],["Now the hill| is never| dark."],["One friend| is all| it takes."],["And that's why..."]]
+MOOD="jjkksksjksjjjjj"
+SPEED={2:.95,4:.96,5:.88,6:.92,8:.92,9:.94,13:.95}
+HOLD={1:.3,2:.3,3:.3,4:.25,5:.45,6:1.5,7:.6,8:.4,9:.6,10:3.0,11:.7,12:.4,13:.4}
+PRE={7:.1,10:.2}
+TAIL=.05
+MUSIC=[(5,.2,.6),(6,0,.35),(7,0,1.),(9,.3,.4),(10,0,0),(10,1.7,1.5),(11,0,1.15)]
+SFX=[(0,0,.5,'pop'),(0,0,.5,'win'),(1,0,.7,'pop'),(1,1,.55,'win'),(1,1,.55,'boom'),(2,1,.1,'sad'),(3,0,.75,'pop'),(4,0,.2,'whoosh'),(5,1,0,'pop'),(6,0,.25,'pop'),(6,0,.9,'rumble'),(6,0,1.0,'rise'),(6,0,1.6,'stomp'),(7,0,0,'boom'),(8,0,.2,'whoosh'),(9,0,.3,'whoosh'),(9,0,.9,'rise'),(10,0,0,'pop'),(10,0,.1,'hit'),(10,0,.1,'win'),(10,0,1.55,'whoosh'),(10,0,2.0,'boom'),(11,0,.1,'win'),(12,0,.3,'pop'),(12,0,.6,'pop'),(12,0,.9,'pop'),(13,0,.5,'pop')]
