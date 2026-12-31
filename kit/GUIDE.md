@@ -66,3 +66,6 @@ Vertical 1080x1920, 25 to 45 seconds, 3D blocky characters, voice and word-by-wo
 
 ## Ideas to use
 - `stories/under-bed-town` is a finished scary script that was never posted. Give it the new style (camera cuts, smoke and aura on the shadow, slow motion on the reveal, no duck) before using it, and log it when posted.
+
+## Channel name
+On 2026-12-31 YouTube started showing the channel as "This Crazy Town" (id UCwOhSoxmoSexf7-M72CRENQ) for the same connection that used to show "crazy stories". Either name is fine after an upload; mention any other name in the report.
