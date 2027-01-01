@@ -1,0 +1,12 @@
+TITLE="In This Town, It's Illegal to Say Goodbye. I Whispered It."
+DESC="Who would you wait fifty years for? #shorts #roblox #story"
+KIND="love"
+THEME="winter"
+ST=[["In this town,| it's illegal| to say| goodbye."],["The mayor| won't say why."],["Phone calls| last for days."],["Dinner guests| just| move in."],["And no train| has left| in fifty years."],["Every night,| the mayor| sits here,","staring| down the tracks."],["So I leaned in| and whispered,"],["Bye."],["Fifty years ago,| someone| said goodbye| to her,| right here."],["He never| came back."],["So she banned| the word,","and every train| stopped."],["Including| his."],["Until| this morning."],["New law.","Come back."],["But we kept| the old sign,","because once,"]]
+MOOD="jsjjskskkkksjjj"
+SPEED={5:.95,6:.92,7:.85,8:.95,9:.9,10:.95,11:.88,12:.9,13:.95}
+PRE={7:.25,11:.25,12:.5}
+HOLD={1:.15,2:.3,3:.3,4:.3,5:.35,6:.2,7:3.9,8:.2,9:.4,10:.2,11:1.0,12:2.7,13:.35}
+TAIL=.05
+MUSIC=[(6,.3,.4),(7,0,0),(7,1.9,1.5),(8,0,.9),(11,0,.3),(12,0,0),(12,1.5,1.5),(13,0,1.1)]
+SFX=[(0,0,.0,'whoosh'),(1,0,.1,'sad'),(2,0,.1,'pop'),(2,0,.5,'pop'),(2,0,.9,'pop'),(3,0,.5,'pop'),(3,0,1.0,'pop'),(4,0,.3,'creak'),(4,0,1.3,'boom'),(6,0,.1,'heart'),(7,0,.75,'hit'),(7,0,.75,'boom'),(7,0,.8,'whoosh'),(7,0,1.9,'rise'),(7,0,2.5,'bell'),(7,0,2.9,'rumble'),(8,0,.0,'whoosh'),(9,0,.3,'sad'),(10,1,.55,'crack'),(10,1,.6,'boom'),(11,0,.2,'heart'),(12,0,-.5,'bell'),(12,0,1.0,'whoosh'),(12,0,1.9,'tap'),(12,0,2.35,'win'),(13,0,0,'pop'),(13,1,0,'boom')]

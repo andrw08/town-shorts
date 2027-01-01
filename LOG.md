@@ -9,3 +9,4 @@
 | 2026-12-31 | extra | funny | sleepwalk-town | In This Town, Everyone Sleepwalks. I Woke Them All Up. | SWGgeT4cL10 |
 | 2026-12-31 | 2pm | friends | glow-friend-town | In This Town, You Glow When You Make a Friend. I Had Zero. | potTwolfYSk |
 | 2026-12-31 | extra | scary | under-bed-town | In This Town, It's Illegal to Look Under Your Bed. I Looked. | 5sDWJhx81qM |
+| 2027-01-01 | 10am | love | goodbye-town | In This Town, It's Illegal to Say Goodbye. I Whispered It. | dOhJ_9Bxxy8 |
