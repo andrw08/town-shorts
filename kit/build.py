@@ -65,7 +65,7 @@ def cap(img,i,t):
     cur=n
     for k in range(len(c)):
         if u>=W2[n+k][1]-.03:cur=n+k
-    caption(img,' '.join('*'+w+'*' if n+k==cur else w for k,w in enumerate(c)),max(.05,u-W2[n][1]+.07),y=350,size=104)
+    caption(img,' '.join('*'+w+'*' if n+k==cur else w for k,w in enumerate(c)),max(.05,u-W2[n][1]+.07),y=getattr(SM,'CAPY',{}).get(i,350),size=104)
 def page(p):
     b=p.chromium.launch(args=['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);g=b.new_page();g.on('pageerror',lambda e:print('ERR',e));g.add_script_tag(content=open('eng.js').read()+open('lib.js').read()+open(f'stories/{name}.js').read());return b,g
 def shot(g,i,t):

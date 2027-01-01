@@ -65,7 +65,7 @@ Vertical 1080x1920, 25 to 45 seconds, 3D blocky characters, voice and word-by-wo
 4. Near the end we learn WHO made the law and WHY, and the reason is surprising (silly, sweet or spooky, to fit the theme).
 5. The law changes or comes true, then the loop ending.
 Use many different places in one video, and characters with different hair, clothes and ages. Invent every law, character and line: never reuse the ones from that Short (finishing sentences, a judge in love).
-The newest model for look and pace is `stories/under-bed-town`; use it together with `sleepwalk-town`.
+The newest model for the opening and pace is `stories/grow-up-town-v2`; for look also use `under-bed-town` and `sleepwalk-town`.
 
 ## Who it's for (the user asked for this)
 Clean enough for any kid, but fun for teens and adults too. Aim at about ages 9 to 16, never at toddlers.
@@ -92,6 +92,18 @@ Clean enough for any kid, but fun for teens and adults too. Aim at about ages 9 
 - Extra options: `sit:1` (`kn:0` legs straight out, `kn:1` legs hanging), `sock:color`, `hr` head tilt. `p.short:1` gives short sleeves.
 - `LK(matrix,width,length,bend,color,thickness)` draws one curved pointed strand: hair, fur, grass, claws, spikes.
 
+## What the best Shorts makers do (researched 2027-01-01, the user asked for this in every video)
+Sources: Jenny Hoyos interviews ("Shorts Genius Shares Everything She Knows" and Creator Science episode 167), Paddy Galloway's study of 5,400 Shorts, the MrBeast production guide, YouTube's Shorts lead Todd Sherman. Only Galloway's is measured data (2023, and it shows links, not causes); the rest is expert advice. Model: `stories/grow-up-town-v2`.
+1. **Frame 1 works with the sound off.** One picture must already show the law AND somebody breaking it (a giant kid behind a "no growing up" sign). Would this frame work as a thumbnail? If not, change it. Good Shorts keep 70 to 90 percent of people from swiping; under 60 percent rarely do well.
+2. **Hook plus promise by about second 3 or 4.** Line 1 is the law. Line 2 is a short promise of what is coming ("I grew sixty feet."), with a picture of it. Then go back and tell how it happened.
+3. **Join scenes with BUT or SO, never "and then".** Each scene is caused by the last one or goes against it.
+4. **Simple words.** About 5th grade level or lower, short sentences. Simple words, not babyish jokes.
+5. **Length about 34 seconds, 30 to 38 is fine.** Only as long as the story needs. Every second must earn its place: cut any pause over half a second that isn't the big moment or the last quiet beat.
+6. **Keep the promise, then make it bigger.** Show at least what the title and hook said, and add a twist.
+7. **Make it personal.** Zero wants or loses something, so people care how it ends.
+8. **End right on the payoff.** Never sound like it's wrapping up (no "so in the end"). Write the last line first. Last frame equals first frame, so it loops.
+9. **After posting**, if the user shares the YouTube Studio retention graph, find the second where it drops and fix that in the next video.
+
 ## Keep people watching to the end (the user asked for this)
 - Open a question in the first 6 seconds that only the last line answers ("There are three rules. I forgot rule three."). Never answer it early.
 - Something new every 2 to 3 seconds: a new place, angle, sound or surprise. Each step is bigger than the last one.
@@ -100,6 +112,7 @@ Clean enough for any kid, but fun for teens and adults too. Aim at about ages 9 
 - The last frame matches the first frame (same camera and pose), so the loop is invisible.
 - Inside scenes: see `under-bed-town` (`room`, `bed`, moonlight through a window, `floor:1` for a shiny floor). `shock(...,R,1)` is the soft version for indoors.
 - Captions go away by themselves in scenes where `HOLD` is 1 or more.
+- If a caption covers a face or a sign, move it for that scene with `CAPY={scene:pixels from the top}` in the `.py` (normal is 350, do not go under 200).
 - Themes rotate: never the same theme as the last video, and never twice in a day.
 
 ## Ideas to use
