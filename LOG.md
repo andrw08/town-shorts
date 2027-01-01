@@ -10,3 +10,4 @@
 | 2026-12-31 | 2pm | friends | glow-friend-town | In This Town, You Glow When You Make a Friend. I Had Zero. | potTwolfYSk |
 | 2026-12-31 | extra | scary | under-bed-town | In This Town, It's Illegal to Look Under Your Bed. I Looked. | 5sDWJhx81qM |
 | 2027-01-01 | 10am | love | goodbye-town | In This Town, It's Illegal to Say Goodbye. I Whispered It. | dOhJ_9Bxxy8 |
+| 2027-01-01 | 2pm | funny | no-sitting-town | In This Town, It's Illegal to Sit Down. I Sat. | 91x5vhZHm5o |

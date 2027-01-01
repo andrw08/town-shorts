@@ -1,0 +1,12 @@
+TITLE="In This Town, It's Illegal to Sit Down. I Sat."
+DESC="How long could you last without sitting down? #shorts #roblox #story"
+KIND="funny"
+THEME="playful"
+ST=[["In this town,| it's illegal| to sit down."],["Nobody| knows why."],["We eat| standing up."],["We sleep| standing up."],["Long movies| are brutal."],["My dog| sat once.","Now| he's wanted."],["Then yesterday,| I found| a chair."],["And my legs| were so| tired."],["So I sat."],["Every chair| in town| woke up!"],["Even| the mayor."],["The mayor| is| a chair."],["He said,| imagine| being sat on,","all day."],["Okay,| fair."],["So now,| we take| turns."],["And on| Mondays,"]]
+MOOD="jsjjkjsksjmsjsjj"
+SPEED={6:.96,7:.95,8:.9,10:.95,11:.9,13:.92}
+PRE={8:.15,10:.1,11:.3}
+HOLD={1:.25,2:.3,3:.45,4:.35,5:.35,6:.35,7:.3,8:3.5,9:.45,10:.7,11:.7,12:.3,13:.45,14:.75}
+TAIL=.05
+MUSIC=[(7,.6,.5),(8,0,.2),(8,.9,0),(8,1.75,1.4),(10,.4,.5),(11,0,0),(11,1.3,1.1),(13,0,.6),(14,0,1)]
+SFX=[(0,0,0,'whoosh'),(1,0,.35,'pop'),(2,0,.3,'pop'),(2,0,.75,'pop'),(3,0,.2,'snore'),(3,0,.95,'tap'),(3,0,1.2,'tap'),(4,0,.1,'rumble'),(4,0,1.0,'sad'),(5,0,.55,'squeak'),(5,1,0,'boom'),(6,0,.9,'win'),(7,0,.1,'crack'),(7,0,.7,'crack'),(8,0,.38,'creak'),(8,0,1.6,'hit'),(8,0,1.6,'boom'),(8,0,1.75,'whoosh'),(8,0,2.5,'fall'),(8,0,2.9,'rise'),(9,0,0,'rumble'),(9,0,.1,'jump'),(9,0,.5,'jump'),(9,0,.9,'jump'),(10,0,.1,'rumble'),(10,0,.55,'rise'),(11,0,1.15,'pop'),(12,0,.1,'whoosh'),(12,1,.0,'squeak'),(13,0,.3,'pop'),(14,0,.5,'pop'),(14,0,.75,'pop'),(14,0,1.0,'pop'),(15,0,0,'whoosh')]
