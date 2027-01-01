@@ -1,8 +1,12 @@
-TITLE="In This Town, Something Lives Under Every Bed. I Looked."
+TITLE="In This Town, It's Illegal to Look Under Your Bed. I Looked."
 DESC="Would you have looked? #shorts #roblox #story"
 KIND="scary"
 THEME="spooky"
-ST=[["In this town,| there's something| under every bed."],["There's| only one rule.","Never| look| under it."],["At night,| you can hear it| breathing."],["Everyone| just hides| under the covers."],["But last night,| something grabbed| my blanket!"],["Then| the lights| went out.","And I saw| two glowing| eyes!"],["I was so scared,| but I grabbed| my flashlight."],["Three.| Two.| One.","And I looked!"],["But there was| nothing| there."],["Then I heard| the breathing| again."],["It wasn't| under my bed| anymore."],["It was| right| behind me!"],["Would you| have looked?"]]
-MOOD="ssskmmsmksmms"
-SPEED={0:.95,1:.95,2:.9,3:.95,6:.97,7:.92,8:.88,9:.88,10:.88,11:.9,12:.92}
-SFX=[(0,0,.6,'rumble'),(1,1,.1,'sad'),(2,0,.7,'rumble'),(4,0,.7,'boom'),(5,0,.4,'fall'),(5,1,.2,'boom'),(6,0,1.2,'pop'),(7,1,0,'boom'),(9,0,.6,'rumble'),(10,0,.3,'rumble'),(11,0,.35,'boom'),(12,0,.1,'rumble')]
+ST=[["In this town,| it's illegal| to look under| your bed."],["And there are| three more rules."],["Rule one.","Keep your feet| on the bed."],["Rule two.","If it knocks,| never| knock back."],["And rule three...","I forgot| rule three."],["Last night,| it knocked."],["And I| knocked back."],["Then,| it got| quiet."],["So I grabbed| my flashlight,","and I looked."],["Nothing.","It was gone."],["And that's when| I found| rule three."],["It's not always| under| the bed."],["And that's why..."]]
+MOOD="ssssmsmmsmsms"
+SPEED={0:1.0,3:.95,5:.93,6:.93,7:.9,8:.95,9:.9,10:.94,11:.88}
+PRE={5:.1,7:.5,9:.35,11:.25}
+HOLD={1:.1,2:.35,3:.2,4:.2,5:1.25,6:2.9,7:.5,8:.25,9:.3,10:.2,11:2.1,12:.25}
+TAIL=.05
+MUSIC=[(5,.9,.25),(6,0,0),(6,1.5,1.3),(7,0,.25),(8,0,.7),(9,0,.3),(10,0,.7),(11,0,.15),(11,1.9,1.4),(12,0,1)]
+SFX=[(0,0,-.05,'breath'),(0,0,.0,'rumble'),(1,0,.1,'whoosh'),(2,0,.3,'creak'),(2,1,.55,'whoosh'),(2,1,.75,'boom'),(3,1,.0,'knock'),(4,0,.2,'sad'),(4,1,.1,'crack'),(5,0,.3,'heart'),(5,0,1.35,'knock'),(6,0,.1,'heart'),(6,0,1.2,'tap'),(6,0,1.42,'tap'),(6,0,1.75,'hit'),(6,0,1.75,'boom'),(6,0,2.0,'rise'),(7,0,-.3,'heart'),(7,0,.9,'heart'),(8,0,.55,'click'),(8,1,0,'whoosh'),(9,0,-.2,'breath'),(9,0,1.1,'heart'),(10,0,.5,'crack'),(11,0,-.1,'breath'),(11,0,1.7,'creak'),(11,0,2.05,'hit'),(11,0,2.05,'boom'),(12,0,0,'breath')]

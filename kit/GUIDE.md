@@ -53,6 +53,20 @@ Vertical 1080x1920, 25 to 45 seconds, 3D blocky characters, voice and word-by-wo
 - The music is made from scratch in `kit/music.py`. Never use songs from anywhere else.
 - `final` prints how far the music sits under the voice. It must be 15 to 20 dB, so the voice is always easy to hear. Don't turn the music up.
 
+## The rule must be CRAZY (the user asked for this)
+- Every video starts "In this town," and then one ridiculous law or rule that makes people say "wait, what?". Best form: "it's illegal to ...", "nobody is allowed to ...", "you must ... or ...". It should be about something everybody does every day, so viewers imagine living there. "Something strange lives here" is not enough: it has to be a RULE.
+- Good kinds of rules: illegal to look under your bed, everyone must walk backwards on Mondays, nobody may say their own name after dark, you must ask permission from your chair before you sit. Invent new ones. The user pointed to another channel's "In This Town, It's Illegal to Finish a..." as the kind of title they like: same kind of idea, never that rule or that story.
+- Zero breaks the rule in the first half and the title says so: "In This Town, It's Illegal to Look Under Your Bed. I Looked."
+
+### The story shape the user likes (from a Short they filmed for us)
+1. Seconds 0 to 4: a giant sign with the crazy law, Zero in front of it, the voice reading it out. Use `lawsign(x,z,'TOWN LAW No. 27',['IT IS ILLEGAL','TO ...'],size)`; new law number each time. Keep every word readable: nobody in front of the words. `SIGN(matrix,w,h,heading,[lines],{bg,fg,hd})` puts real words on anything (posters, doors, notes, shop signs).
+2. Then 3 or 4 quick examples of how the law ruins normal life, each in a different place: home, school, shop, street, bus. Each one is a small joke or a small scare, and somebody gets caught for breaking it.
+3. Zero breaks the law, and the big moment happens.
+4. Near the end we learn WHO made the law and WHY, and the reason is surprising (silly, sweet or spooky, to fit the theme).
+5. The law changes or comes true, then the loop ending.
+Use many different places in one video, and characters with different hair, clothes and ages. Invent every law, character and line: never reuse the ones from that Short (finishing sentences, a judge in love).
+The newest model for look and pace is `stories/under-bed-town`; use it together with `sleepwalk-town`.
+
 ## Hook (first seconds)
 - Get straight to the point. The first sentence is the town's strange rule, said in under 3 seconds, with no greeting, intro or slow scene-setting.
 - The very first picture must already show that strange thing happening. By about second 5 the viewer knows the rule and what could go wrong.
@@ -64,8 +78,24 @@ Vertical 1080x1920, 25 to 45 seconds, 3D blocky characters, voice and word-by-wo
 - Match the music THEME and MOOD letters to the KIND. Slow the voice a little for scary, love and sad moments with `SPEED={scene: 0.9}`.
 - Write the KIND in the Theme column of `LOG.md`.
 
+## Characters look like Roblox avatars (the user asked for this)
+- `person()` already does it: square torso, straight block arms and legs, rounded block head, flat printed face, hair made of curved strands. Don't add fingers, noses, ears or round cheeks.
+- Head tops are at about y 4.1, lower than in the older stories, so aim cameras at y 3.3 to 3.6 for faces. Redraw tests when copying old shots.
+- Extra options: `sit:1` (`kn:0` legs straight out, `kn:1` legs hanging), `sock:color`, `hr` head tilt. `p.short:1` gives short sleeves.
+- `LK(matrix,width,length,bend,color,thickness)` draws one curved pointed strand: hair, fur, grass, claws, spikes.
+
+## Keep people watching to the end (the user asked for this)
+- Open a question in the first 6 seconds that only the last line answers ("There are three rules. I forgot rule three."). Never answer it early.
+- Something new every 2 to 3 seconds: a new place, angle, sound or surprise. Each step is bigger than the last one.
+- Go very quiet just before the big moment, and again just before the last twist.
+- Hide one small thing that people only notice when they watch again.
+- The last frame matches the first frame (same camera and pose), so the loop is invisible.
+- Inside scenes: see `under-bed-town` (`room`, `bed`, moonlight through a window, `floor:1` for a shiny floor). `shock(...,R,1)` is the soft version for indoors.
+- Captions go away by themselves in scenes where `HOLD` is 1 or more.
+- Themes rotate: never the same theme as the last video, and never twice in a day.
+
 ## Ideas to use
-- `stories/under-bed-town` is a finished scary script that was never posted. Give it the new style (camera cuts, smoke and aura on the shadow, slow motion on the reveal, no duck) before using it, and log it when posted.
+- None waiting. Invent a new one.
 
 ## Channel name
 On 2026-12-31 YouTube started showing the channel as "This Crazy Town" (id UCwOhSoxmoSexf7-M72CRENQ) for the same connection that used to show "crazy stories". Either name is fine after an upload; mention any other name in the report.
