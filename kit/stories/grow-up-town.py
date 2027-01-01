@@ -1,0 +1,12 @@
+TITLE="In This Town, It's Illegal to Grow Up. I Grew."
+DESC="What age would you stay forever? #shorts #roblox #story"
+KIND="family"
+THEME="magic"
+ST=[["In this town,| it's illegal| to grow up."],["They measure you| every morning."],["Birthdays| got cancelled."],["My dad's| back| in third grade."],["Grandma| got| a tricycle."],["And nobody| will say| who made| the law."],["Last night,| I found| one candle."],["So I| blew it out."],["I may have| overdone it."],["Everyone ran.","Except| my mom."],["She made| the law.","The day| I outgrew| her arms."],["Now,| she fits| in mine."],["So she fixed it.","Two words."],["And that's why..."]]
+MOOD="jskjjssmjkkjjj"
+SPEED={5:.96,6:.94,7:.9,8:.95,9:.94,10:.9,11:.86,12:.95}
+PRE={7:.3,8:.25,11:.45}
+HOLD={1:.3,2:.45,3:.4,4:.45,5:.35,6:.3,7:4.0,8:.5,9:.45,10:.6,11:1.7,12:.6,13:.45}
+TAIL=.05
+MUSIC=[(6,.8,.5),(7,0,.2),(7,.95,0),(7,2.0,1.5),(8,0,.7),(9,0,.9),(10,0,.5),(11,0,.7),(11,.5,1.3),(12,0,1)]
+SFX=[(0,0,0,'whoosh'),(1,0,.45,'creak'),(1,0,1.05,'bell'),(2,0,.55,'stomp'),(2,0,.62,'pop'),(2,0,.78,'pop'),(2,0,.95,'pop'),(3,0,.35,'creak'),(3,0,1.1,'jump'),(4,0,.0,'whoosh'),(4,0,.9,'bell'),(5,0,.9,'pop'),(6,0,.9,'win'),(7,0,.55,'breath'),(7,0,1.75,'hit'),(7,0,1.75,'boom'),(7,0,1.8,'rise'),(7,0,2.4,'rumble'),(7,0,3.3,'whoosh'),(7,0,4.2,'stomp'),(8,0,1.25,'squeak'),(9,0,.05,'stomp'),(9,0,.5,'stomp'),(9,1,.1,'heart'),(10,0,0,'sad'),(10,1,.4,'pop'),(10,1,.95,'pop'),(11,0,-.4,'whoosh'),(11,0,.9,'win'),(12,0,.1,'whoosh'),(12,1,.05,'tap'),(12,1,.3,'tap'),(12,1,.55,'tap'),(13,0,.3,'creak'),(13,0,.72,'tap')]
