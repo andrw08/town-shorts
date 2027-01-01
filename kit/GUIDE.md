@@ -67,13 +67,21 @@ Vertical 1080x1920, 25 to 45 seconds, 3D blocky characters, voice and word-by-wo
 Use many different places in one video, and characters with different hair, clothes and ages. Invent every law, character and line: never reuse the ones from that Short (finishing sentences, a judge in love).
 The newest model for look and pace is `stories/under-bed-town`; use it together with `sleepwalk-town`.
 
+## Who it's for (the user asked for this)
+Clean enough for any kid, but fun for teens and adults too. Aim at about ages 9 to 16, never at toddlers.
+- Keep out: anything inappropriate (swearing, rude or sexual jokes, blood, injury, weapons, drugs, alcohol, bullying played for laughs, dating between kids).
+- Also keep out anything babyish: sing-song or talking-down narration, "yay, let's count!", potty jokes, a moral spelled out at the end, cute-for-cute's-sake plots.
+- Use instead: dry, deadpan humor, clever twists, real suspense, feelings that are shown and not explained. Zero talks like a smart, slightly sarcastic kid of about 13. Trust viewers to get the joke.
+- Scary means tense and creepy, not gory or cruel, and Zero is never shown hurt.
+- Test: would a 7-year-old's parent be fine with it, AND would a 15-year-old keep watching? Both must be yes.
+
 ## Hook (first seconds)
 - Get straight to the point. The first sentence is the town's strange rule, said in under 3 seconds, with no greeting, intro or slow scene-setting.
 - The very first picture must already show that strange thing happening. By about second 5 the viewer knows the rule and what could go wrong.
 
 ## Themes: one per video
 - Every story has exactly one `KIND`: funny, scary, friends, love or family. The whole video stays in that theme, from the first line to the last. Never mix them (no jokes in a scary one, no scares in a funny one).
-- Any order is fine, but two videos on the same day must have different themes, and try not to repeat the last video's theme. Over a week, use all five.
+- Any order is fine, but all videos on the same day must have different themes, and try not to repeat the last video's theme. Over a week, use all five.
 - funny: silly rule, silly twist. scary: spooky from start to finish with an eerie ending, but safe for all ages (shadows, glowing eyes, strange sounds; no blood, injury, death or weapons, nobody gets hurt). friends: loyalty, making a friend, saying sorry. love: caring and kindness, such as grandparents who still dance, a pet who waits at the door, or a neighbor who helps; never crushes, dating or kissing between kids. family: brothers and sisters, parents, grandparents.
 - Match the music THEME and MOOD letters to the KIND. Slow the voice a little for scary, love and sad moments with `SPEED={scene: 0.9}`.
 - Write the KIND in the Theme column of `LOG.md`.
