@@ -139,7 +139,7 @@ Sources: Jenny Hoyos interviews ("Shorts Genius Shares Everything She Knows" and
 - Themes rotate: never the same theme as the last video, and never twice in a day.
 
 ## Big files
-If the finished mp4 is over 45 MB, shrink it before publishing: `ffmpeg -i in.mp4 -c:v libx264 -crf 22 -preset medium -pix_fmt yuv420p -c:a copy -movflags +faststart out.mp4`.
+If the finished mp4 is over 45 MB, shrink it before publishing: `ffmpeg -i in.mp4 -c:v libx264 -b:v 7M -maxrate 11M -bufsize 16M -preset veryfast -pix_fmt yuv420p -c:a copy -movflags +faststart out.mp4`.
 
 ## Ideas to use
 - None waiting. Invent a new one.

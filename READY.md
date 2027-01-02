@@ -2,7 +2,7 @@
 
 | Date | Slot | Theme | Slug | Title | Description | Link |
 |---|---|---|---|---|---|---|
-| 2027-01-02 | 10am | sports legend | wheel-cristiano-ronaldo | You Spin the Wheel and Wake Up as Cristiano Ronaldo | Who should the wheel pick next? #shorts #soccer #ronaldo | https://raw.githubusercontent.com/andrw08/town-shorts/2d4b42adb9a4d4a95a85ef37a4bb40a7d10841f9/wheel-cristiano-ronaldo.mp4 |
+| 2027-01-02 | 10am | sports legend | wheel-cristiano-ronaldo | You Spin the Wheel and Wake Up as Cristiano Ronaldo | Who should the wheel pick next? #shorts #soccer #ronaldo | https://raw.githubusercontent.com/andrw08/town-shorts/1e22227d90b2979c32d34b57e3bd8e096c2766e8/wheel-cristiano-ronaldo.mp4 |
 
 If today's date and your slot are not in the table, nothing is waiting: make a new video.
 
