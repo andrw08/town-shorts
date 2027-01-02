@@ -2,7 +2,8 @@
 
 | Date | Slot | Theme | Slug | Title | Description | Link |
 |---|---|---|---|---|---|---|
+| 2027-01-02 | 10am | sports legend | wheel-cristiano-ronaldo | You Spin the Wheel and Wake Up as Cristiano Ronaldo | Who should the wheel pick next? #shorts #soccer #ronaldo | https://raw.githubusercontent.com/andrw08/town-shorts/2d4b42adb9a4d4a95a85ef37a4bb40a7d10841f9/wheel-cristiano-ronaldo.mp4 |
 
-(None waiting. Make a new video.)
+If today's date and your slot are not in the table, nothing is waiting: make a new video.
 
 The shell can't open raw.githubusercontent.com links (blocked by network settings). That is normal and not a failed check: Zapier opens the link itself. To check the file, run `git fetch origin outbox && git show FETCH_HEAD:<slug>.mp4 > /tmp/v.mp4` and look at that; the link is right if it contains the commit id from `git rev-parse FETCH_HEAD`.

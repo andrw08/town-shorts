@@ -1,6 +1,29 @@
 # First: is a video already waiting?
 If `READY.md` (repo root) lists a video for today's date and this run's slot, don't make a new one. Check the file (READY.md says how: get it with git, because the shell can't open the link), wait for the posting time, post that one, log it, and empty the list in `READY.md`.
 
+# Two kinds of days (the user asked for this on 2027-01-01)
+Run `python3 kit/daytype.py`. **WHEEL** days: all three videos are wheel videos (next section). **TOWN** days: all three are "In this town..." stories (everything after that). The days take turns, starting with WHEEL on 2027-01-02.
+
+# WHEEL videos: "Spin the wheel! Who are you waking up as?"
+Model: `stories/wheel-cristiano-ronaldo`. A prize wheel spins, lands on a famous person, and "you" live the true story of HOW THEY BECAME FAMOUS or the best in the world. The user's words: energetic, with sound effects, like the video they sent (a wheel of streamers, sports legends and celebrities, then one life told fast with jokes, dates and big numbers).
+1. `python3 kit/spin.py` picks the person for real. Use its winner, names and slice. If true facts are too thin, or the person has died recently or is in serious bad news right now, spin again.
+2. **Check every fact first** with WebSearch: at least two good sources each (official sites, big news or sports outlets, the person's own interviews). Write the facts and sources as a comment in the `.py`. Anything that changes (goals, followers, titles) must be checked that day and said loosely ("almost a thousand goals"). If you can't confirm it, leave it out.
+3. **Real person rules, no exceptions:** adults only. Only public, already well-known career and childhood facts they have shared themselves. Nothing about dating, family trouble, health, religion, politics, crime, lawsuits, drama, money problems of others, or rumors. Never make up quotes, feelings presented as fact, or events. Be kind: jokes are about the situation, never about looks, race, accent or body. Don't say or hint that they made or approve the video.
+4. **Never draw the real person.** Zero plays "you": same face, hair and duck, in a plain shirt that fits the job (see `KIT`, `GRN`, `BOY`). No real logos, team badges, brand names on signs, or product designs. Names as words are fine.
+5. Story shape, 32 to 40 seconds, 80 to 110 words, said fast and excited (SPEED 1.07 to 1.12):
+   - 0 to 2 s: wheel already spinning in frame 1, "Spin the wheel! Who are you waking up as?"
+   - 2 to 4 s: it lands, the name slams down, confetti, bell, cheer.
+   - 4 to 7 s: the promise ("You become one of the greatest soccer players ever! But it starts here.").
+   - Then childhood, the problem, the thing everybody laughed at, leaving or losing something, hard work (three super quick cuts), the big break.
+   - The single most famous moment in slow motion with about 3 seconds of no talking (`HOLD`), a shockwave and the crowd.
+   - Two huge numbers, then a last line that flips the joke from the start ("Not bad for a crybaby.").
+   - "So, who's next?" back at the wheel, ending on the same picture as frame 1.
+6. A sound on every hit: aim for 50 or more in `SFX`. Extra sounds: tick, cheer, kick, cry. `SPIN=[(scene,win,number of names,4)]` makes the wheel click by itself in time with the picture. A new place, angle or surprise every 1 to 2 seconds.
+7. Helpers in `lib.js`: `wheelstage(t,angle,names,{win,sp})`, `spinA(u,win,n)`, `SHOW`, `stadium(t,{up,net})`, `STAD`, `ball(matrix,size)`, `SIGN(...)` for real words, `glyph` for big numbers. Look in the model for an island, sea, pier, brick alley, scoreboard and fireworks. Build new places that fit the person: a stage, a bedroom with a computer, a gym, a track.
+8. Themes don't matter on wheel days. Instead use three different kinds in a day when you can (sports legend, streamer, celebrity); `spin.py` helps with that.
+9. Title: "You Spin the Wheel and Wake Up as <Name>" (or a close variation, under 100 characters). Description: a question, then `#shorts` and two hashtags that fit. Write the kind in the Theme column of `LOG.md` and name the slug `wheel-<name>`.
+10. Ages and tone: the "Who it's for" section counts here too. The voice, captions, realistic look, avatars, camera and "keep people watching" sections also apply. The town law, town sign and made-up story rules don't.
+
 # How to make a new "In this town..." Short
 
 Vertical 1080x1920, 25 to 45 seconds, 3D blocky characters, voice and word-by-word captions.
@@ -43,7 +66,7 @@ Vertical 1080x1920, 25 to 45 seconds, 3D blocky characters, voice and word-by-wo
 
 ## Story rules
 - A town with one strange rule, a kid called Zero (blue shirt) who breaks it or doesn't fit it, a problem, and a twist that fits the theme.
-- Suitable for all ages: no violence, weapons, blood, romance, swearing, real people, brands, politics, religion, or dangerous stunts a child could copy.
+- Suitable for all ages: no violence, weapons, blood, romance, swearing, real people (town stories only), brands, politics, religion, or dangerous stunts a child could copy.
 - Original characters only. Never use known characters, logos or music.
 - Title: "In This Town, <rule>. <twist from Zero>." Under 100 characters.
 - Description: the ending question, then `#shorts #roblox #story`.
@@ -114,6 +137,9 @@ Sources: Jenny Hoyos interviews ("Shorts Genius Shares Everything She Knows" and
 - Captions go away by themselves in scenes where `HOLD` is 1 or more.
 - If a caption covers a face or a sign, move it for that scene with `CAPY={scene:pixels from the top}` in the `.py` (normal is 350, do not go under 200).
 - Themes rotate: never the same theme as the last video, and never twice in a day.
+
+## Big files
+If the finished mp4 is over 45 MB, shrink it before publishing: `ffmpeg -i in.mp4 -c:v libx264 -crf 22 -preset medium -pix_fmt yuv420p -c:a copy -movflags +faststart out.mp4`.
 
 ## Ideas to use
 - None waiting. Invent a new one.
